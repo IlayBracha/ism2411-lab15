@@ -44,3 +44,38 @@ plt.savefig("charts/q2_monthly_trend.png", dpi=150)
 plt.show()
 # December had the highest revenue with $199,684.11,
 # which was 26.48% above the monthly average.
+
+# Exercise 3: 
+print("Median order size:", df["revenue"].median())
+print("Mean order size:", df["revenue"].mean())
+
+plt.figure(figsize=(10, 5))
+plt.hist(df["revenue"], bins=20, color="steelblue", edgecolor="black")
+plt.title("Order Size Distribution")
+plt.xlabel("Revenue per Order ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png", dpi=150)
+plt.show()
+# The distribution is right skewed, so I think the median
+# is better because large orders increase the mean.
+
+# Exercise 4: 
+# Business question: Which product category generates the most revenue?
+# I chose a bar chart because it is easy to compare categories.
+
+category_revenue = df.groupby("product_category")["revenue"].sum().reset_index()
+category_revenue = category_revenue.sort_values("revenue", ascending=False)
+
+print(category_revenue)
+
+plt.figure(figsize=(10, 5))
+plt.bar(category_revenue["product_category"], category_revenue["revenue"], color="green")
+plt.title("Revenue by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Revenue ($)")
+plt.xticks(rotation=30)
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.show()
+# Electronics had the highest revenue with $622,376.87
