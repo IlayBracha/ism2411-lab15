@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
 
@@ -50,7 +51,7 @@ print("Median order size:", df["revenue"].median())
 print("Mean order size:", df["revenue"].mean())
 
 plt.figure(figsize=(10, 5))
-plt.hist(df["revenue"], bins=20, color="steelblue", edgecolor="black")
+sns.histplot(data=df, x="revenue", bins=20, color="steelblue", edgecolor="black")
 plt.title("Order Size Distribution")
 plt.xlabel("Revenue per Order ($)")
 plt.ylabel("Number of Orders")
@@ -59,6 +60,9 @@ plt.savefig("charts/q3_order_distribution.png", dpi=150)
 plt.show()
 # The distribution is right skewed, so I think the median
 # is better because large orders increase the mean.
+# Exercise 5:
+# The graphs look almost the same, but with Seaborn
+# I can use the DataFrame and the column name separately.
 
 # Exercise 4: 
 # Business question: Which product category generates the most revenue?
@@ -79,3 +83,15 @@ plt.tight_layout()
 plt.savefig("charts/q4_custom.png", dpi=150)
 plt.show()
 # Electronics had the highest revenue with $622,376.87
+
+# Exercise 6: 
+region_summary = df.groupby("region").agg({
+    "revenue": "sum",
+    "order_id": "count"
+}).reset_index()
+
+region_summary["average_order_value"] = region_summary["revenue"] / region_summary["order_id"]
+
+print(region_summary)
+# South had the most orders with 1,465 orders.
+# North had the highest average order value with $454.00
