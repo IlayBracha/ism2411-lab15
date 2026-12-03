@@ -1,3 +1,22 @@
+# Self Assessment 1:
+# I think all four charts are easy to understand
+# because they have clear titles and labels.
+
+# Self Assesment 2:
+# South had a total revenue of $605,454.95,
+# which was 28.61% above the average regional revenue.
+
+# December had a total revenue of $199,684.11,
+# which was 26.48% above the monthly average.
+
+# The median order size was $144.99, while the mean
+# was $409.32, which is almost three times the median.
+
+# Self Assesment 3:
+# Understanding the difference between Matplotlib
+# and Seaborn was a little difficult at first,
+# but now I understand how to use both.
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -5,6 +24,7 @@ import seaborn as sns
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
 
 # Exercise 1: 
+# Business question: Which region had the highest total revenue?
 region_revenue = df.groupby("region")["revenue"].sum().reset_index()
 region_revenue = region_revenue.sort_values("revenue", ascending=False)
 
@@ -20,6 +40,7 @@ plt.show()
 # The South region had the highest revenue with $605,454.95.
 
 # Exercise 2: 
+# Business question: How does revenue change throughout the year?
 df["month"] = df["order_date"].dt.month
 
 monthly_revenue = df.groupby("month")["revenue"].sum().reset_index()
@@ -47,6 +68,7 @@ plt.show()
 # which was 26.48% above the monthly average.
 
 # Exercise 3: 
+# Business question: What is the typical order size?
 print("Median order size:", df["revenue"].median())
 print("Mean order size:", df["revenue"].mean())
 
